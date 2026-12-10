@@ -1,10 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>bopomofo-app</title>
+    <meta name="theme-color" content="#1e3a5f" />
+    <title>注音符号(ボポモフォ)学習アプリ｜漢字・写真・日本語から注音に変換</title>
+    <meta name="description" content="台湾華語の注音符号(ㄅㄆㄇㄈ)を無料で学べるアプリ。漢字の入力・写真のOCR・日本語から注音に変換し、声調の色分け、音声再生、ピンイン併記、日本語訳で発音を練習できます。" />
+    <meta name="keywords" content="注音符号,ボポモフォ,ㄅㄆㄇㄈ,台湾華語,繁体字,注音 変換,ピンイン,発音練習,中国語 学習" />
+    <link rel="canonical" href="__SITE_URL__/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="注音符号 学習アプリ" />
+    <meta property="og:title" content="注音符号(ボポモフォ)学習アプリ" />
+    <meta property="og:description" content="漢字・写真・日本語から注音に変換。声調の色分けと音声再生で、台湾華語の発音を練習できる無料アプリ。" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/icon-512.png" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="注音符号(ボポモフォ)学習アプリ" />
+    <meta name="twitter:description" content="漢字・写真・日本語から注音に変換。声調の色分けと音声再生で発音を練習。" />
+    <meta name="twitter:image" content="__SITE_URL__/icon-512.png" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "注音符号 学習アプリ",
+      "description": "漢字・写真・日本語から注音符号に変換して台湾華語の発音を練習できる無料Webアプリ",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ja",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+    }
+    </script>
+
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2LR0Q7Z99"></script>
     <script>
@@ -16,6 +48,7 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>注音符号(ボポモフォ)学習アプリ:漢字・写真・日本語から注音に変換して台湾華語の発音を練習できます。JavaScriptを有効にしてください。</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

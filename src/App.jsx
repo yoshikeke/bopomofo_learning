@@ -8,6 +8,9 @@ import { convertToBopomofo } from './utils/toBopomofo'
 import { usePlayback } from './hooks/usePlayback'
 import { translateToJapanese } from './utils/translate'
 import { trackEvent } from './utils/analytics'
+import ShareButtons from './components/ShareButtons'
+import Intro from './components/Intro'
+import { useInstallPrompt } from './hooks/useInstallPrompt'
 import './App.css'
 
 export default function App() {
@@ -19,6 +22,7 @@ export default function App() {
   const [japaneseText, setJapaneseText] = useState('')
   const [showPinyin, setShowPinyin] = useState(() => localStorage.getItem('showPinyin') !== 'false')
 
+  const { canInstall, install } = useInstallPrompt()
   const { currentIndex, isPlaying, play, pause, stop, reset, prev, next, jumpTo } = usePlayback(items, interval)
 
   useEffect(() => {
@@ -70,6 +74,11 @@ export default function App() {
             <button className="nav-btn" onClick={() => setShowKbModal(true)}>
               ⚙️ 便利な設定
             </button>
+            {canInstall && (
+              <button className="nav-btn" onClick={install}>
+                📲 アプリに追加
+              </button>
+            )}
           </nav>
         </div>
       </header>
@@ -82,6 +91,10 @@ export default function App() {
             <section className="section-input">
               <InputPanel onConvert={handleConvert} />
             </section>
+
+            {!hasItems && (
+              <Intro onTry={text => handleConvert({ text, inputMode: 'sample' })} />
+            )}
 
             {hasItems && (
               <>
@@ -123,6 +136,8 @@ export default function App() {
                     </div>
                   </section>
                 )}
+
+                <ShareButtons text={originalText} />
 
                 <div className="pinyin-toggle">
                   <label className="toggle-label">
