@@ -10,6 +10,7 @@ import { translateToJapanese } from './utils/translate'
 import { trackEvent } from './utils/analytics'
 import ShareButtons from './components/ShareButtons'
 import Intro from './components/Intro'
+import { CONTENT_META } from './content/meta'
 import { useInstallPrompt } from './hooks/useInstallPrompt'
 import './App.css'
 
@@ -152,6 +153,15 @@ export default function App() {
           </>
         )}
       </main>
+
+      <footer className="app-footer">
+        <strong>注音符号を学ぶ</strong>
+        <ul>
+          {CONTENT_META.map(m => (
+            <li key={m.path}><a href={m.path} onClick={() => trackEvent('footer_article_click', { path: m.path })}>{m.h1}</a></li>
+          ))}
+        </ul>
+      </footer>
 
       {showKbModal && <KeyboardGuideModal onClose={() => setShowKbModal(false)} />}
     </div>
