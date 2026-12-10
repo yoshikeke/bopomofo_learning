@@ -30,7 +30,7 @@ export default function App() {
   }, [showPinyin])
 
   useEffect(() => {
-    if (!originalText) { setJapaneseText(''); return }
+    if (!originalText) return
     let cancelled = false
     translateToJapanese(originalText).then(result => {
       if (!cancelled) setJapaneseText(result)
@@ -49,6 +49,7 @@ export default function App() {
   }
 
   const hasItems = items.length > 0
+  const shownJapanese = originalText ? japaneseText : ''
 
   return (
     <div className="app">
@@ -128,11 +129,11 @@ export default function App() {
                   />
                 </section>
 
-                {japaneseText && (
+                {shownJapanese && (
                   <section className="section-translation">
                     <div className="translation-box">
                       <span className="translation-label">日本語訳</span>
-                      <p className="translation-text">{japaneseText}</p>
+                      <p className="translation-text">{shownJapanese}</p>
                     </div>
                   </section>
                 )}
