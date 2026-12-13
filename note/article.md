@@ -103,7 +103,10 @@ LINEのメッセージ、配布プリント、メニュー、看板。
 
 HuaGoは、台湾で暮らす日本人のために作りました。
 使ってみて「ここが使いにくい」「こんな機能がほしい」と思ったら、ぜひ教えてください。
-App Storeのレビューや、
+App Storeのレビューや、SNSでお待ちしています。
+
+- X:[@yoshikeke](https://x.com/yoshikeke)
+- Threads:[@yoshikekekeke](https://www.threads.com/@yoshikekekeke)
 
 👉 **App Store(無料)**
 https://apps.apple.com/jp/app/id6802491248
