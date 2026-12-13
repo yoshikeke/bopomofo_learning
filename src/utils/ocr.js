@@ -1,5 +1,3 @@
-import Tesseract from 'tesseract.js'
-
 // Preprocess image: grayscale + contrast boost + 2× upscale
 function preprocessImage(file) {
   return new Promise((resolve, reject) => {
@@ -58,6 +56,8 @@ export async function recognizeImage(imageSource, onProgress, { vertical = false
     }
   }
 
+  // Loaded on demand so the OCR engine doesn't bloat the initial bundle
+  const { default: Tesseract } = await import('tesseract.js')
   const worker = await Tesseract.createWorker(['chi_tra', 'eng'], 1, {
     logger: m => {
       if (m.status === 'recognizing text' && onProgress) {

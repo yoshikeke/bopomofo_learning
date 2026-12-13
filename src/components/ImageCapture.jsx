@@ -69,13 +69,6 @@ export default function ImageCapture({ onTextReady }) {
     runOcr(normalizedRef.current)
   }
 
-  function handleReset() {
-    setPreviewUrl(null)
-    setShowCropper(false)
-    setError(null)
-    normalizedRef.current = null
-  }
-
   return (
     <div className="image-capture">
       <div className="ocr-direction-toggle">

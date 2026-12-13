@@ -8,6 +8,10 @@ import { convertToBopomofo } from './utils/toBopomofo'
 import { usePlayback } from './hooks/usePlayback'
 import { translateToJapanese } from './utils/translate'
 import { trackEvent } from './utils/analytics'
+import ShareButtons from './components/ShareButtons'
+import Intro from './components/Intro'
+import { CONTENT_META } from './content/meta'
+import { useInstallPrompt } from './hooks/useInstallPrompt'
 import './App.css'
 
 export default function App() {
@@ -19,6 +23,7 @@ export default function App() {
   const [japaneseText, setJapaneseText] = useState('')
   const [showPinyin, setShowPinyin] = useState(() => localStorage.getItem('showPinyin') !== 'false')
 
+  const { canInstall, install } = useInstallPrompt()
   const { currentIndex, isPlaying, play, pause, stop, reset, prev, next, jumpTo } = usePlayback(items, interval)
 
   useEffect(() => {
@@ -26,7 +31,7 @@ export default function App() {
   }, [showPinyin])
 
   useEffect(() => {
-    if (!originalText) { setJapaneseText(''); return }
+    if (!originalText) return
     let cancelled = false
     translateToJapanese(originalText).then(result => {
       if (!cancelled) setJapaneseText(result)
@@ -45,6 +50,7 @@ export default function App() {
   }
 
   const hasItems = items.length > 0
+  const shownJapanese = originalText ? japaneseText : ''
 
   return (
     <div className="app">
@@ -70,6 +76,11 @@ export default function App() {
             <button className="nav-btn" onClick={() => setShowKbModal(true)}>
               ⚙️ 便利な設定
             </button>
+            {canInstall && (
+              <button className="nav-btn" onClick={install}>
+                📲 アプリに追加
+              </button>
+            )}
           </nav>
         </div>
       </header>
@@ -82,6 +93,10 @@ export default function App() {
             <section className="section-input">
               <InputPanel onConvert={handleConvert} />
             </section>
+
+            {!hasItems && (
+              <Intro onTry={text => handleConvert({ text, inputMode: 'sample' })} />
+            )}
 
             {hasItems && (
               <>
@@ -115,14 +130,16 @@ export default function App() {
                   />
                 </section>
 
-                {japaneseText && (
+                {shownJapanese && (
                   <section className="section-translation">
                     <div className="translation-box">
                       <span className="translation-label">日本語訳</span>
-                      <p className="translation-text">{japaneseText}</p>
+                      <p className="translation-text">{shownJapanese}</p>
                     </div>
                   </section>
                 )}
+
+                <ShareButtons text={originalText} />
 
                 <div className="pinyin-toggle">
                   <label className="toggle-label">
@@ -136,6 +153,15 @@ export default function App() {
           </>
         )}
       </main>
+
+      <footer className="app-footer">
+        <strong>注音符号を学ぶ</strong>
+        <ul>
+          {CONTENT_META.map(m => (
+            <li key={m.path}><a href={m.path} onClick={() => trackEvent('footer_article_click', { path: m.path })}>{m.h1}</a></li>
+          ))}
+        </ul>
+      </footer>
 
       {showKbModal && <KeyboardGuideModal onClose={() => setShowKbModal(false)} />}
     </div>
