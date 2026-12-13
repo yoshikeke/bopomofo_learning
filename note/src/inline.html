@@ -1,0 +1,59 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-jp/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-jp/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-jp/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-tc/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-tc/900.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:610px;font-family:'Noto Sans JP',sans-serif;background:#fff6dc;color:#14304f;position:relative;overflow:hidden}
+.app{position:absolute;left:70px;top:36px;width:870px;background:#f8fafc;border-radius:22px;box-shadow:0 22px 60px rgba(20,48,79,.28);overflow:hidden}
+.hd{background:#1e3a5f;color:#fff;padding:18px 28px;display:flex;justify-content:space-between;align-items:center}
+.hd h1{font-size:25px;font-weight:900}.hd small{display:block;font-size:14px;font-weight:500;opacity:.8;margin-top:2px}
+.nav{display:flex;gap:10px;font-size:15px;font-weight:700}.nav span{background:rgba(255,255,255,.14);padding:7px 14px;border-radius:10px}
+.nav span.on{background:#fff;color:#1e3a5f}
+.body{padding:18px 28px 22px}
+.tabs{display:flex;gap:6px;border-bottom:2px solid #e2e8f0;font-size:17px;font-weight:700;color:#64748b}
+.tabs span{padding:9px 18px;margin-bottom:-2px}.tabs .on{color:#1e3a5f;border-bottom:3px solid #1e3a5f}
+.ta{margin-top:12px;background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:12px 16px;font-family:'Noto Sans TC';font-size:25px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.btn{background:#1e3a5f;color:#fff;font-family:'Noto Sans JP';font-size:17px;padding:8px 22px;border-radius:10px}
+.res{margin-top:14px;background:#fff;border-radius:14px;border:1px solid #e2e8f0;padding:14px 12px 10px;display:flex;justify-content:space-around;font-family:'Noto Sans TC'}
+.c{text-align:center;width:12.5%;border-radius:12px;padding:2px 0}
+.c.act{background:#fef3c7;outline:3px solid #fbbf24}
+.py{font-size:17px;color:#64748b;font-weight:500}.h{font-size:52px;font-weight:900;line-height:1.15}.b{font-size:23px;font-weight:700}
+.o{color:#ea580c}.bl{color:#2563eb}.g{color:#16a34a}
+.ctl{margin-top:12px;display:flex;align-items:center;gap:14px;font-size:16px;font-weight:700}
+.ctl .p{background:#1e3a5f;color:#fff;padding:8px 22px;border-radius:10px}
+.ctl .s{background:#e2e8f0;padding:8px 16px;border-radius:10px}
+.tl{margin-left:auto;display:flex;gap:10px;color:#fff;font-size:14px}.tl span{padding:2px 11px;border-radius:14px}
+.tr{margin-top:12px;background:#fff;border-left:5px solid #fbbf24;border-radius:8px;padding:10px 16px;font-size:22px;font-weight:700}
+.tr small{font-size:13px;color:#64748b;font-weight:500;margin-right:12px}
+.n{position:absolute;width:46px;height:46px;border-radius:50%;background:#e11d48;color:#fff;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3);border:3px solid #fff}
+.lg{position:absolute;font-size:23px;font-weight:900;background:#14304f;color:#fff;padding:7px 18px;border-radius:30px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.lab{position:absolute;left:984px;width:270px;line-height:1.35}.lab b{display:block;font-size:21px;font-weight:900}.lab span{font-size:15px;font-weight:500;color:#475569}</style></head><body>
+<div class="app">
+ <div class="hd"><div><h1>ㄅㄆㄇㄈ 注音符號 学習アプリ</h1><small>漢字をボポモフォに変換して発音を練習</small></div>
+ <div class="nav"><span class="on">📚 学習</span><span>🔤 発音ガイド</span><span>⚙️ 便利な設定</span></div></div>
+ <div class="body">
+  <div class="tabs"><span class="on">✍️ テキスト入力</span><span>📷 画像から読取</span><span>🇯🇵 日本語から変換</span></div>
+  <div class="ta"><span>我想喝珍珠奶茶</span><span class="btn">変換</span></div>
+  <div class="res">
+   <div class="c"><div class="py">wǒ</div><div class="h o">我</div><div class="b o">ㄨㄛˇ</div></div>
+   <div class="c"><div class="py">xiǎng</div><div class="h o">想</div><div class="b o">ㄒㄧㄤˇ</div></div>
+   <div class="c"><div class="py">hē</div><div class="h bl">喝</div><div class="b bl">ㄏㄜ</div></div>
+   <div class="c act"><div class="py">zhēn</div><div class="h bl">珍</div><div class="b bl">ㄓㄣ</div></div>
+   <div class="c"><div class="py">zhū</div><div class="h bl">珠</div><div class="b bl">ㄓㄨ</div></div>
+   <div class="c"><div class="py">nǎi</div><div class="h o">奶</div><div class="b o">ㄋㄞˇ</div></div>
+   <div class="c"><div class="py">chá</div><div class="h g">茶</div><div class="b g">ㄔㄚˊ</div></div>
+  </div>
+  <div class="ctl"><span class="p">▶ 再生</span><span class="s">⏮</span><span class="s">⏭</span><span class="s">間隔 0.8秒</span>
+   <div class="tl"><span style="background:#2563eb">1声</span><span style="background:#16a34a">2声</span><span style="background:#ea580c">3声</span><span style="background:#dc2626">4声</span><span style="background:#6b7280">軽声</span></div></div>
+  <div class="tr"><small>日本語訳</small>タピオカミルクティーが飲みたい</div>
+ </div>
+</div>
+<div class="n" style="left:918px;top:148px">1</div><div class="lab" style="top:144px"><b>入力は3通り</b><span>テキスト・画像・日本語</span></div>
+<div class="n" style="left:918px;top:232px">2</div><div class="lab" style="top:228px"><b>注音を自動で付与</b><span>ピンインも同時に表示</span></div>
+<div class="n" style="left:918px;top:345px">3</div><div class="lab" style="top:341px"><b>声調を色分け</b><span>文字をタップで1文字ずつ再生</span></div>
+<div class="n" style="left:918px;top:500px">4</div><div class="lab" style="top:496px"><b>日本語訳もすぐ確認</b><span>意味まで一画面で</span></div>
+</body></html>
